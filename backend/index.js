@@ -37,13 +37,12 @@ const io = new Server(server, {
 
 
 io.on("connection", (socket) => {
-  console.log("New client connected:", socket.id);
-  console.log('fasd')
+
 getAllMessages().then((resolve) => {
   const data = resolve.rows;
   const rowExists = data.length;
   if (rowExists > 0) {
-    console.log(data)
+
     socket.emit('data', {doesDataExist: true, data})
   }
   if (rowExists === 0) {
@@ -52,14 +51,14 @@ getAllMessages().then((resolve) => {
 }).catch((reject) => console.log(reject, 'rejection'))
 
  socket.on("message", (data) => {
-    console.log("Message received:", data);
+
     socket.emit("reply", `Server got your message: ${data}`);
   });
 
 
 
   socket.on("disconnect", () => {
-    console.log("Client disconnected:", socket.id);
+
   });
 
   socket.on("ChatMessage", ({value}) => {
